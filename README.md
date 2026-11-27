@@ -40,6 +40,12 @@ git clone https://github.com/aidevelopers2/claude-watermark-rewrite-skill ~/.cla
 export OPENROUTER_API_KEY=your-key   # add this line to your shell profile to keep it
 ```
 
+Or install it with the [skills](https://skills.sh) CLI:
+
+```bash
+npx skills add aidevelopers2/claude-watermark-rewrite-skill -a claude-code
+```
+
 Then ask Claude Code something like "remove the Claude watermark from draft.md" or "how much did this rewrite change my text?".
 
 You need Python 3.9 or later. There is nothing to `pip install`.
