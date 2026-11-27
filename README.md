@@ -75,6 +75,30 @@ Length: 320 words before, 324 after.
 
 Your text is sent to the backend you choose and to the model provider behind it. Nothing is sent anywhere else. The scripts are short enough to read.
 
+## With watermarks-remover
+
+[watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) is a larger open-source project that cleans files as well as text. Its README recommends rewriting with a model other than the one that wrote the text, and its `rewrite_text.py` hook accepts any OpenAI-style endpoint. There are two ways to combine it with what is here.
+
+**Measure what its rewrite changed.** `wording_changed.py` works on any before and after pair:
+
+```bash
+python3 scripts/wording_changed.py draft.md draft.rewritten.md
+```
+
+**Use ClaudeRewrite's hosted engine as its rewriting model.** ClaudeRewrite has an OpenAI-style endpoint, documented in its [API docs](https://removeclaudewatermark.com/api-docs#openai). Set these before you run the hook. API keys need a paid plan.
+
+```bash
+export WATERMARKS_REWRITE_BACKEND=openai-compatible
+export WATERMARKS_REWRITE_BASE_URL=https://removeclaudewatermark.com/api
+export WATERMARKS_REWRITE_MODEL=clauderewrite
+export WATERMARKS_REWRITE_API_KEY=your-clauderewrite-api-key
+export WATERMARKS_REWRITE_ALLOW_REMOTE=1
+```
+
+Use its paraphrase or humanize tactic. The endpoint only does same-language rewrites, and it refuses translation, outline and code requests with a 400. Each answer also carries the share of 5-word sequences copied from your text.
+
+On November 27, 2026 we tested the endpoint with the request that hook sends in v0.7.0. We have not run the hook itself against it. We are not affiliated with that project.
+
 ## What the number means
 
 The copied share is the fraction of the rewrite's 5-word sequences that also appear in your original. "Wording changed" is the rest. It measures wording. It is not a watermark test.
