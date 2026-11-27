@@ -77,15 +77,19 @@ Your text is sent to the backend you choose and to the model provider behind it.
 
 ## With watermarks-remover
 
-[watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) is a larger open-source project that cleans files as well as text. Its README recommends rewriting with a model other than the one that wrote the text, and its `rewrite_text.py` hook accepts any OpenAI-style endpoint. There are two ways to combine it with what is here.
+[watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) is a larger open-source project that cleans files as well as text. Its README recommends rewriting with a model other than the one that wrote the text, and its `rewrite_text.py` hook accepts any OpenAI-style endpoint.
 
-**Measure what its rewrite changed.** `wording_changed.py` works on any before and after pair:
+**Run its hook and measure the result in one step.** `integrations/watermarks-remover/run.py` calls `service/scripts/rewrite_text.py` in your checkout of that project, then reports how much of the original wording is left:
 
 ```bash
-python3 scripts/wording_changed.py draft.md draft.rewritten.md
+git clone https://github.com/guillaumemeyer/watermarks-remover ~/watermarks-remover
+export CLAUDEREWRITE_API_KEY=your-clauderewrite-api-key
+python3 integrations/watermarks-remover/run.py --repo ~/watermarks-remover draft.txt
 ```
 
-**Use ClaudeRewrite's hosted engine as its rewriting model.** ClaudeRewrite has an OpenAI-style endpoint, documented in its [API docs](https://removeclaudewatermark.com/api-docs#openai). Set these before you run the hook. API keys need a paid plan.
+With `CLAUDEREWRITE_API_KEY` set, the runner points the hook at ClaudeRewrite's hosted engine through its OpenAI-style endpoint ([API docs](https://removeclaudewatermark.com/api-docs#openai); keys need a paid plan). To use a model of your own instead, export the hook's `WATERMARKS_REWRITE_*` settings and add `--backend env`. The runner refuses a Claude model either way.
+
+**Or set the hook up by hand:**
 
 ```bash
 export WATERMARKS_REWRITE_BACKEND=openai-compatible
@@ -95,9 +99,9 @@ export WATERMARKS_REWRITE_API_KEY=your-clauderewrite-api-key
 export WATERMARKS_REWRITE_ALLOW_REMOTE=1
 ```
 
-Use its paraphrase or humanize tactic. The endpoint only does same-language rewrites, and it refuses translation, outline and code requests with a 400. Each answer also carries the share of 5-word sequences copied from your text.
+The hosted engine only does same-language rewrites, so use the paraphrase or humanize tactic. It refuses translation, outline and code requests with a 400. `scripts/wording_changed.py` measures any before and after pair, whichever model did the rewriting.
 
-On November 27, 2026 we tested the endpoint with the request that hook sends in v0.7.0. We have not run the hook itself against it. We are not affiliated with that project.
+What has been tested, as of November 27, 2026: the hosted endpoint with the request the hook sends in v0.7.0, and the runner against a stand-in script with the hook's command line. We are not affiliated with that project.
 
 ## What the number means
 
