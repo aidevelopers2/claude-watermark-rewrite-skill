@@ -1,6 +1,6 @@
-# Claude watermark remover skill
+# claude-watermark-rewrite-skill
 
-A small skill for Claude Code that rewrites text Claude wrote **with a different model, never with Claude**, strips hidden characters, and shows how much of the wording changed.
+A small Claude watermark remover skill for Claude Code. It rewrites text Claude wrote **with a different model, never with Claude**, strips hidden characters, and shows how much of the wording changed.
 
 It cannot prove a watermark is gone. Nobody outside Anthropic's approved list can test for Claude's watermark, so no tool can. What this skill gives you is a rewrite by another model and a number for how much of your original wording is left.
 
@@ -36,7 +36,7 @@ This skill does one narrower thing and takes the other default: Claude never wri
 Claude Code:
 
 ```bash
-git clone https://github.com/aidevelopers2/claude-watermark-remover-skill ~/.claude/skills/claude-watermark-remover
+git clone https://github.com/aidevelopers2/claude-watermark-rewrite-skill ~/.claude/skills/claude-watermark-rewrite
 export OPENROUTER_API_KEY=your-key   # add this line to your shell profile to keep it
 ```
 
@@ -101,7 +101,7 @@ export WATERMARKS_REWRITE_ALLOW_REMOTE=1
 
 The hosted engine only does same-language rewrites, so use the paraphrase or humanize tactic. It refuses translation, outline and code requests with a 400. `scripts/wording_changed.py` measures any before and after pair, whichever model did the rewriting.
 
-What has been tested, as of November 27, 2026: the hosted endpoint with the request the hook sends in v0.7.0, and the runner against a stand-in script with the hook's command line. We are not affiliated with that project.
+What has been tested, as of November 27, 2026: the runner end to end against watermarks-remover's main branch at commit 5a62be6, with the hosted backend and the paraphrase tactic, on the same 320-word email as above. 88% of the wording changed, the longest copied run was 10 words, and every figure was kept. The runner's own tests use a stand-in script with the hook's command line. We are not affiliated with that project.
 
 ## What the number means
 

@@ -83,8 +83,8 @@ def _post(url, payload, key, timeout):
         headers={
             "Authorization": "Bearer " + key,
             "Content-Type": "application/json",
-            "X-Title": "claude-watermark-remover-skill",
-            "User-Agent": "claude-watermark-remover-skill/0.1",
+            "X-Title": "claude-watermark-rewrite-skill",
+            "User-Agent": "claude-watermark-rewrite-skill/0.1",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:

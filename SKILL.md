@@ -1,9 +1,9 @@
 ---
-name: claude-watermark-remover
+name: claude-watermark-rewrite
 description: Rewrite text that Claude wrote by sending it to a different model (never Claude itself), strip hidden characters, and measure how much of the wording changed. Use when the user asks to remove the Claude watermark, to rewrite or clean Claude-written text with another model, or to check how much a rewrite, paraphraser or humanizer actually changed a text.
 ---
 
-# Claude watermark remover
+# Claude watermark rewrite
 
 You run three small scripts and report what they found. You do not write the new text.
 
