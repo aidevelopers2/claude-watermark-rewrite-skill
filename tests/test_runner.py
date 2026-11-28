@@ -165,6 +165,11 @@ class Runner(unittest.TestCase):
         self.assertFalse(runner.origin_model("deepseek-v4-flash"))
         self.assertTrue(runner.origin_model("anthropic/claude-sonnet-5-5"))
         self.assertTrue(runner.origin_model("claude-opus-5-5"))
+        # Bedrock, cross-region inference profiles and Vertex ids name Claude differently.
+        self.assertTrue(runner.origin_model("anthropic.claude-sonnet-4-20250514-v1:0"))
+        self.assertTrue(runner.origin_model("us.anthropic.claude-sonnet-4-5-20250929-v1:0"))
+        self.assertTrue(runner.origin_model("claude-sonnet-4@20250514"))
+        self.assertFalse(runner.origin_model("llama3.2"))
 
 
 if __name__ == "__main__":

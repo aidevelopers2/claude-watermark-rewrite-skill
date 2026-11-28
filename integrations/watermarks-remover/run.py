@@ -43,11 +43,16 @@ HOSTED_TACTICS = ("paraphrase", "humanize")
 
 
 def origin_model(model):
-    """True when the configured model is a Claude model, which would rewrite Claude text with Claude."""
+    """True when the configured model is a Claude model, which would rewrite Claude text with Claude.
+
+    Any id that names Anthropic or Claude counts: OpenRouter (anthropic/claude-...), the Anthropic
+    API (claude-...), Bedrock (anthropic.claude-..., us.anthropic.claude-...) and Vertex
+    (claude-...@date). ClaudeRewrite's own model name is the one exception.
+    """
     m = (model or "").strip().lower()
     if m == CLAUDEREWRITE_MODEL:
         return False
-    return m.startswith("anthropic/") or m.startswith("claude-") or "/claude-" in m or m.startswith("claude ")
+    return "anthropic" in m or "claude" in m
 
 
 def child_env(backend, environ):
