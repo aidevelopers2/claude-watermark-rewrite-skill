@@ -109,6 +109,15 @@ The hosted engine only does same-language rewrites, so use the paraphrase or hum
 
 What has been tested, as of November 27, 2026: the runner end to end against watermarks-remover's main branch at commit 5a62be6, with the hosted backend and the paraphrase tactic, on the same 320-word email as above. 88% of the wording changed, the longest copied run was 10 words, and every figure was kept. The runner's own tests use a stand-in script with the hook's command line. We are not affiliated with that project.
 
+## With Humanizer
+
+[Humanizer](https://github.com/blader/humanizer) removes the signs of AI writing so text reads like a person wrote it. This skill does a different job: it makes sure a model other than Claude writes the words. They work well together, in this order:
+
+1. If you want its style fixes, run Humanizer on Claude's draft first.
+2. Then run this skill, so a different model rewrites the result.
+
+If you run Humanizer inside Claude after this skill, Claude chooses the words again in every sentence it edits. More on what each one fixes: [Does Humanizer remove Claude's watermark?](https://removeclaudewatermark.com/does-humanizer-remove-claude-watermark?utm_source=github&utm_medium=readme&utm_campaign=humanizer) We are not affiliated with Humanizer.
+
 ## What the number means
 
 The copied share is the fraction of the rewrite's 5-word sequences that also appear in your original. "Wording changed" is the rest. It measures wording. It is not a watermark test.
